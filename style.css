@@ -43,7 +43,6 @@ body {
     background-color: var(--bg-deep);
     line-height: 1.7;
     overflow-x: hidden;
-    /* Global perspective removed to avoid breaking Fixed positioning */
 }
 
 h1,
@@ -134,12 +133,13 @@ ul {
 }
 
 .section-title {
-    font-size: 4rem;
-    /* Increased from 3rem */
-    margin-bottom: 4rem;
+    font-size: 4.5rem;
+    font-weight: 800;
+    margin-bottom: 5rem;
     text-align: center;
     position: relative;
     z-index: 10;
+    letter-spacing: -1px;
 }
 
 /* Glass & 3D Cards */
@@ -175,9 +175,11 @@ header {
 
 header.scrolled {
     padding: 1rem 0;
-    background: rgba(2, 6, 23, 0.9);
+    background: rgba(2, 6, 23, 0.95);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 
 nav {
@@ -207,12 +209,30 @@ nav {
     text-transform: uppercase;
     letter-spacing: 1px;
     opacity: 0.9;
+    position: relative;
+    transition: all 0.3s ease;
 }
 
 .nav-links a:hover {
     opacity: 1;
     color: var(--accent-color);
     text-shadow: 0 0 8px var(--accent-glow);
+}
+
+.nav-links a.active {
+    color: var(--accent-color);
+    opacity: 1;
+}
+
+.nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-glow);
 }
 
 /* Mobile Menu */
@@ -232,6 +252,9 @@ nav {
     justify-content: center;
     text-align: center;
     overflow: hidden;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 15s ease infinite;
 }
 
 .hero::before {
@@ -261,24 +284,25 @@ nav {
 }
 
 .hero-content h1 {
-    font-size: 5rem;
-    font-weight: 700;
+    font-size: 5.5rem;
+    font-weight: 800;
     margin-bottom: 1.5rem;
     text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    letter-spacing: -1px;
 }
 
 .hero-content p {
     font-size: 1.35rem;
-    /* Larger */
+    line-height: 1.7;
     color: var(--text-primary);
-    max-width: 600px;
+    max-width: 650px;
     margin: 0 auto 3rem;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 }
 
 /* Main Section Padding */
 .section {
-    padding: 8rem 0;
+    padding: 10rem 0;
     position: relative;
 }
 
@@ -707,6 +731,14 @@ nav {
     position: relative;
     overflow: hidden;
     border: 1px solid var(--glass-border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25), 0 0 0 2px var(--accent-color);
+    border-color: var(--accent-color);
 }
 
 .icon-box {
@@ -722,17 +754,31 @@ nav {
     margin-bottom: 2rem;
     box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.4s ease;
+}
+
+.card:hover .icon-box {
+    background: rgba(6, 182, 212, 0.2);
+    color: #fff;
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.4);
 }
 
 .card h3 {
-    font-size: 1.8rem;
-    /* Increased from 1.5rem */
+    font-size: 2rem;
+    font-weight: 700;
     margin-bottom: 1rem;
     color: white;
+    transition: color 0.3s ease;
+}
+
+.card:hover h3 {
+    color: var(--accent-color);
 }
 
 .card p {
     color: var(--text-secondary);
+    line-height: 1.7;
 }
 
 /* Quote Page Specifics */
@@ -1007,6 +1053,90 @@ footer {
     100% {
         transform: scale(1.1);
     }
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Hero Animated Background */
+.hero-animated-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.15) 0%, transparent 50%);
+    animation: bgPulse 8s ease-in-out infinite alternate;
+    z-index: 1;
+}
+
+@keyframes bgPulse {
+    0% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+/* Blueprint Grid Overlay */
+.hero-grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Hero CTA Group */
+.hero-cta-group {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--accent-color);
+    transform: translateY(-3px) scale(1.05);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
 }
 
 .fade-in-up {

@@ -17,19 +17,49 @@ document.addEventListener('DOMContentLoaded', () => {
     const animatedElements = document.querySelectorAll('.fade-in-up');
     animatedElements.forEach(el => observer.observe(el));
 
-    // 2. Navbar Scroll Effect
+    // 2. Enhanced Navbar with Active Links & Smooth Scroll
     const header = document.querySelector('header');
+    const navLinksElements = document.querySelectorAll('.nav-links a');
+    const sections = document.querySelectorAll('section[id]');
+
     if (header) {
         window.addEventListener('scroll', () => {
+            // Navbar scroll effect
             if (window.scrollY > 50) {
-                header.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
-                header.style.background = 'rgba(2, 6, 23, 0.95)'; // Matches dark theme
-                header.style.backdropFilter = 'blur(10px)';
+                header.classList.add('scrolled');
             } else {
-                header.style.boxShadow = 'none';
-                header.style.background = 'transparent';
-                header.style.backdropFilter = 'none';
+                header.classList.remove('scrolled');
             }
+
+            // Active link tracking
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinksElements.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scroll for navigation links
+        navLinksElements.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    e.preventDefault();
+                    const targetSection = document.querySelector(href);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
         });
     }
 
@@ -220,5 +250,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 }, 4000);
             }, 1500);
         });
+    }
+
+    // 8. Auto-update Copyright Year
+    const yearElement = document.querySelector('.copyright-year');
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
     }
 });
