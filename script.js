@@ -257,4 +257,80 @@ document.addEventListener('DOMContentLoaded', () => {
     if (yearElement) {
         yearElement.textContent = new Date().getFullYear();
     }
+
+    // 9. Case Study Modal
+    const caseStudyModal = document.getElementById('case-study-modal');
+    const closeCaseStudy = document.getElementById('close-case-study');
+    const viewCaseStudyBtns = document.querySelectorAll('.view-case-study');
+
+    const projectData = {
+        1: {
+            title: 'Apex Industrial Park',
+            location: 'Verna, Goa',
+            year: '2023',
+            image: 'construction.png',
+            description: 'A state-of-the-art industrial complex spanning 50 acres, featuring high-tensile steel framework designed for maximum load-bearing efficiency. This project sets new standards in industrial safety with advanced seismic resistance technology and sustainable design principles.',
+            tools: ['AutoCAD', 'Revit', 'SAP2000', 'BIM 360', 'Structural Analysis'],
+            outcome: 'Successfully delivered 6 months ahead of schedule with zero safety incidents. The facility now houses 15+ manufacturing units and has become a benchmark for industrial infrastructure in Goa.'
+        },
+        2: {
+            title: 'Skyline Tower',
+            location: 'Panaji, Goa',
+            year: '2022',
+            image: 'hero.png',
+            description: 'An award-winning sustainable glass-facade corporate complex that maximizes natural light while reducing thermal gain by 40%. This 18-story tower represents the pinnacle of eco-friendly corporate architecture with LEED Platinum certification.',
+            tools: ['Revit Architecture', 'EnergyPlus', 'Green Building Studio', 'Navisworks'],
+            outcome: 'Achieved 40% reduction in energy consumption compared to conventional buildings. Won the "Best Sustainable Building" award at the Goa Architecture Summit 2023.'
+        },
+        3: {
+            title: 'Goa Smart City Strategy',
+            location: 'Goa State',
+            year: '2024',
+            image: 'team.png',
+            description: 'Comprehensive end-to-end feasibility and execution roadmap for the Goa Smart City initiative. Our consulting team developed integrated traffic management and utility systems that are now operational across the state.',
+            tools: ['GIS Mapping', 'IoT Integration', 'Traffic Simulation', 'Urban Planning Software'],
+            outcome: 'Reduced traffic congestion by 25% in pilot zones. Integrated utility systems now serve 500,000+ residents with 99.8% uptime.'
+        }
+    };
+
+    viewCaseStudyBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const projectItem = btn.closest('.project-item');
+            const projectId = projectItem.getAttribute('data-project');
+            const project = projectData[projectId];
+
+            if (project) {
+                document.getElementById('modal-project-title').textContent = project.title;
+                document.getElementById('modal-project-location').innerHTML = `<i class="fa-solid fa-location-dot"></i> ${project.location}`;
+                document.getElementById('modal-project-year').innerHTML = `<i class="fa-solid fa-calendar"></i> ${project.year}`;
+                document.getElementById('modal-project-image').src = project.image;
+                document.getElementById('modal-project-description').textContent = project.description;
+                document.getElementById('modal-project-outcome').textContent = project.outcome;
+
+                const toolsList = document.getElementById('modal-project-tools');
+                toolsList.innerHTML = project.tools.map(tool => `<span class="tool-tag">${tool}</span>`).join('');
+
+                caseStudyModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        });
+    });
+
+    if (closeCaseStudy) {
+        closeCaseStudy.addEventListener('click', () => {
+            caseStudyModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+    }
+
+    // Close modal on background click
+    if (caseStudyModal) {
+        caseStudyModal.addEventListener('click', (e) => {
+            if (e.target === caseStudyModal) {
+                caseStudyModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+    }
 });

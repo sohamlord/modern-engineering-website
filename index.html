@@ -100,44 +100,105 @@
             <div class="gallery-grid">
 
                 <!-- Project 1 -->
-                <div class="gallery-row fade-in-up">
-                    <img src="construction.png" alt="Apex Industrial Park">
+                <div class="gallery-row fade-in-up project-item" data-project="1">
+                    <div class="project-image-wrapper">
+                        <img src="construction.png" alt="Apex Industrial Park">
+                        <div class="project-overlay">
+                            <div class="project-meta">
+                                <h4>Apex Industrial Park</h4>
+                                <p class="project-location"><i class="fa-solid fa-location-dot"></i> Verna, Goa</p>
+                                <p class="project-year"><i class="fa-solid fa-calendar"></i> 2023</p>
+                                <button class="btn btn-secondary view-case-study">View Case Study <i
+                                        class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
                     <div class="content">
                         <h3>Apex Industrial Park</h3>
                         <p>High-tensile steel framework designed for maximum load-bearing efficiency. This complex spans
                             50 acres and includes advanced seismic resistance technology, defining the new standard for
                             industrial safety.</p>
-                        <a href="quote.html" class="btn">View Case Study</a>
                     </div>
                 </div>
 
                 <!-- Project 2 -->
-                <div class="gallery-row fade-in-up">
-                    <img src="hero.png" alt="Skyline Tower">
+                <div class="gallery-row fade-in-up project-item" data-project="2">
+                    <div class="project-image-wrapper">
+                        <img src="hero.png" alt="Skyline Tower">
+                        <div class="project-overlay">
+                            <div class="project-meta">
+                                <h4>Skyline Tower</h4>
+                                <p class="project-location"><i class="fa-solid fa-location-dot"></i> Panaji, Goa</p>
+                                <p class="project-year"><i class="fa-solid fa-calendar"></i> 2022</p>
+                                <button class="btn btn-secondary view-case-study">View Case Study <i
+                                        class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
                     <div class="content">
                         <h3>Skyline Tower</h3>
                         <p>The award-winning sustainable glass-facade complex in Panaji. Maximizing natural light while
                             reducing thermal gain by 40%, this tower represents the pinnacle of eco-friendly corporate
                             architecture.</p>
-                        <a href="quote.html" class="btn">View Case Study</a>
                     </div>
                 </div>
 
                 <!-- Project 3 -->
-                <div class="gallery-row fade-in-up">
-                    <img src="team.png" alt="Goa Smart City Strategy">
+                <div class="gallery-row fade-in-up project-item" data-project="3">
+                    <div class="project-image-wrapper">
+                        <img src="team.png" alt="Goa Smart City Strategy">
+                        <div class="project-overlay">
+                            <div class="project-meta">
+                                <h4>Goa Smart City Strategy</h4>
+                                <p class="project-location"><i class="fa-solid fa-location-dot"></i> Goa State</p>
+                                <p class="project-year"><i class="fa-solid fa-calendar"></i> 2024</p>
+                                <button class="btn btn-secondary view-case-study">View Case Study <i
+                                        class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
                     <div class="content">
                         <h3>Goa Smart City Strategy</h3>
                         <p>Delivering end-to-end feasibility and execution roadmaps for the smart city initiative. Our
                             consulting team laid the groundwork for the integrated traffic and utility systems now in
                             use.</p>
-                        <a href="quote.html" class="btn">View Case Study</a>
                     </div>
                 </div>
 
             </div>
         </div>
     </section>
+
+    <!-- Case Study Modal -->
+    <div id="case-study-modal" class="case-study-modal">
+        <div class="modal-content">
+            <button class="close-modal-btn" id="close-case-study"><i class="fa-solid fa-times"></i></button>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modal-project-image" src="" alt="Project">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modal-project-title"></h2>
+                    <div class="modal-meta">
+                        <span id="modal-project-location"></span>
+                        <span id="modal-project-year"></span>
+                    </div>
+                    <div class="modal-section">
+                        <h3>Project Overview</h3>
+                        <p id="modal-project-description"></p>
+                    </div>
+                    <div class="modal-section">
+                        <h3>Tools & Technologies</h3>
+                        <div class="tools-list" id="modal-project-tools"></div>
+                    </div>
+                    <div class="modal-section">
+                        <h3>Project Outcome</h3>
+                        <p id="modal-project-outcome"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- 360 Virtual Tour Section -->
     <!-- Cinematic Website Intro -->
