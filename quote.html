@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get a Quote | Built Up Engineering</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <a href="index.html" style="display: flex; align-items: center; gap: 0.75rem;">
+                        <i class="fa-solid fa-building"></i>
+                        <span>BUILT UP</span>
+                    </a>
+                </div>
+                <div class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#services">Expertise</a></li>
+                    <li><a href="index.html#gallery">Projects</a></li>
+                    <li><a href="#" class="btn">Get a Quote</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="quote-page-wrapper">
+        <div class="container quote-container">
+            <!-- Left Side: Visuals -->
+            <div class="quote-visuals fade-in-up">
+                <h1>Start Your <br><span class="text-gradient">Visionary Project</span></h1>
+                <p>Tell us about your engineering needs. Whether it's a corporate complex or industrial infrastructure,
+                    we bring precision and innovation to every blueprint.</p>
+
+                <div class="perks-grid">
+                    <div class="perk-item tilt-card">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Rapid Execution</span>
+                    </div>
+                    <div class="perk-item tilt-card">
+                        <i class="fa-solid fa-gem"></i>
+                        <span>Premium Quality</span>
+                    </div>
+                    <div class="perk-item tilt-card">
+                        <i class="fa-solid fa-infinity"></i>
+                        <span>Endless Innovation</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Form -->
+            <div class="quote-form-wrapper tilt-card fade-in-up" style="transition-delay: 0.2s;">
+                <form class="glass-form">
+                    <h2>Request a Consultation</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Company</label>
+                            <input type="text" placeholder="Your Industries Ltd." required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="john@company.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Service Needed</label>
+                        <select>
+                            <option>Architectural Design</option>
+                            <option>Structural Engineering</option>
+                            <option>Project Consulting</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Project Details</label>
+                        <textarea rows="4" placeholder="Describe your project goals..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-full">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Built Up Engineering.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
